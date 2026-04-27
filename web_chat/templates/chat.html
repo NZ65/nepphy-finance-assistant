@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepphy Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glass">
+        <header>
+            <h1>Nepphy Financial Assistant</h1>
+            <p style="color: #94a3b8;">Ringkasan transaksi terbaru kamu.</p>
+        </header>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Keterangan</th>
+                        <th>Tipe</th>
+                        <th>Jumlah</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in transactions %}
+                    <tr>
+                        <td style="color: #64748b;">{{ t.date }}</td>
+                        <td style="font-weight: 500;">{{ t.description }}</td>
+                        <td>
+                            <span class="type-badge {{ t.type }}">
+                                {{ t.type.upper() }}
+                            </span>
+                        </td>
+                        <td class="amount">Rp {{ "{:,.0f}".format(t.amount) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

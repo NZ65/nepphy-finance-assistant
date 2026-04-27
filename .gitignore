@@ -1,0 +1,4 @@
+.env
+nepphy.db
+__pycache__/
+*.jpg
